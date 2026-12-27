@@ -15,16 +15,29 @@ main{max-width:1180px;margin:auto;padding:28px 20px 70px}.hero{position:relative
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}.card{background:linear-gradient(155deg,#22264a,#171a35);border:1px solid #ffffff16;border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{transform:translateY(-5px);border-color:#9c8bff;box-shadow:0 14px 32px #0004}.cover{height:142px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#453a9c,#b44c9d);position:relative}.card:nth-child(3n+2) .cover{background:linear-gradient(135deg,#087e91,#3b58a8)}.card:nth-child(3n) .cover{background:linear-gradient(135deg,#a84b73,#e58b48)}.cover:after{content:"GIOCA";position:absolute;right:10px;bottom:10px;background:#080a1b77;border:1px solid #ffffff30;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:900;letter-spacing:1px}.card-body{padding:13px 15px 16px}.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:10px;color:#8cebe3;background:#31d8ce18;border:1px solid #31d8ce30;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800}.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed #ffffff30;border-radius:18px;color:var(--muted)}
 footer{max-width:1180px;margin:auto;text-align:center;color:var(--muted);padding:24px 20px 38px;font-size:13px;border-top:1px solid #ffffff12}.modal{display:none;position:fixed;inset:0;background:#080a18ed;z-index:10;padding:18px;overflow:auto}.modal.open{display:grid;place-items:center}.game{width:min(650px,100%);background:#191d3b;border:1px solid #ffffff2a;border-radius:22px;padding:22px;position:relative;box-shadow:0 20px 70px #0009}.game h2{margin:0 0 8px}.close{float:right;background:#ffffff18!important}.stage{min-height:230px;background:#10142d;border-radius:16px;margin:16px 0;padding:18px;display:grid;place-items:center;text-align:center}.muted{color:var(--muted)}.big{font-size:34px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;width:100%}.tile{min-height:62px;background:#303967;border:0;border-radius:12px;display:grid;place-items:center;font-size:25px;cursor:pointer;color:white}.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pad button{min-width:48px}.score{font-weight:800;color:#6fe6d8}.playfield{width:100%;height:220px;position:relative;overflow:hidden;background:linear-gradient(#17214a,#293e68);border-radius:12px}.target{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:#ffca58;color:#292044;font-size:23px}.game button,.game .action{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:750;font:inherit;cursor:pointer;margin:3px}.game input{background:#252b51;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px;font:inherit;width:min(100%,260px)}.game .wide{width:100%;max-width:360px}.game .choice{min-width:54px;min-height:48px}.game .board2048{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,320px)}.game .cell2048{background:#303967;border-radius:8px;min-height:58px;display:grid;place-items:center;font-weight:900;font-size:20px}.game .game-msg{font-weight:800;color:#8cebe3;margin:8px}.game .sequence{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.game .sequence button{min-width:54px}.game .puzzlegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,270px)}.game .puzzlegrid button{min-height:66px;font-size:22px}.game .puzzlegrid button.blank{background:#10142d;border:1px dashed #ffffff25}
 @media(max-width:620px){.nav{padding:11px 15px}.navlinks{display:none}.nav-cta{margin-left:auto}.hero{border-radius:22px}.cover{height:120px}.game{padding:16px}.section-head h2{font-size:22px}}
+
+.records-section{margin:38px 0 24px;scroll-margin-top:90px}
+.records-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.record-card{background:linear-gradient(145deg,#22264a,#171a35);border:1px solid #ffffff18;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.record-icon{font-size:25px}.record-name{font-weight:800;font-size:14px}.record-value{margin-left:auto;color:#8cebe3;font-weight:900;font-variant-numeric:tabular-nums}
+.records-note{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:650px){.navlinks a{padding:8px 7px;font-size:12px}.records-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand"><div class="logo">🎮</div>GameZone</div><nav class="navlinks"><a href="#giochi">Giochi</a><a href="#categorie">Categorie</a><a href="#info">Info</a></nav><a class="nav-cta" href="#giochi">Gioca ora ↗</a></div></header>
+<header><div class="nav"><div class="brand"><div class="logo">🎮</div>GameZone</div><nav class="navlinks"><a href="#giochi">Giochi</a><a href="#record">I miei record</a><a href="#categorie">Categorie</a><a href="#info">Info</a></nav><a class="nav-cta" href="#giochi">Gioca ora ↗</a></div></header>
 <main>
 <section class="hero"><span class="eyebrow">✨ ARCADE • PUZZLE • SPORT</span><h1>Il tuo prossimo<br>gioco preferito.</h1><p>Entra in GameZone, scegli una sfida e prova a battere il tuo record. Mini-giochi gratuiti, direttamente dal browser!</p><div class="hero-actions"><a class="primary" href="#giochi">Esplora i giochi 🎮</a><a class="secondary" href="#categorie">Scopri le categorie</a></div></section>
 <div class="stats"><div class="stat"><strong>30</strong> mini-giochi</div><div class="stat"><strong>3</strong> categorie</div><div class="stat"><strong>100%</strong> gratis</div></div>
 <section id="giochi"><div class="section-head"><div><h2>🔥 Tutti i giochi</h2><p>Scegli una scheda e inizia a giocare</p></div></div><div class="tools"><div class="search-wrap"><span>🔎</span><input id="search" placeholder="Cerca un gioco..." aria-label="Cerca un gioco"></div><div class="filters" id="filters"><button class="active" data-cat="Tutti">Tutti</button><button data-cat="Arcade">Arcade</button><button data-cat="Puzzle">Puzzle</button><button data-cat="Sport">Sport</button></div></div><section class="grid" id="grid"></section></section>
 <section id="categorie" class="section-head"><div><h2>🎯 Scegli la tua sfida</h2><p>Arcade per la velocità, puzzle per la mente, sport per la precisione.</p></div></section>
-</main><footer id="info">GameZone • Creato per divertirsi • Mini-giochi gratuiti</footer>
+</main>
+<section id="record" class="records-section">
+  <div class="section-head"><div><h2>🏆 I miei record</h2><p>I tuoi migliori punteggi, salvati su questo dispositivo.</p></div></div>
+  <div id="recordsGrid" class="records-grid"></div>
+  <p class="records-note">I record vengono aggiornati automaticamente durante il gioco e restano salvati in questo browser. Se cancelli i dati del sito, potresti perderli.</p>
+</section>
+<footer id="info">GameZone • Creato per divertirsi • Mini-giochi gratuiti</footer>
 <div class="modal" id="modal"><div class="game"><button class="close" id="close">Chiudi ✕</button><h2 id="gameTitle">Gioco</h2><p class="muted" id="gameDesc"></p><div class="stage" id="stage"></div><div id="actions"></div></div></div>
 <script>
 const games=[
@@ -32,11 +45,50 @@ const games=[
 ['Simon colorato','🟢','Puzzle','Ripeti la sequenza di colori.','simon'],['Colore giusto','🎨','Arcade','Tocca il colore indicato.','color'],['Parole mescolate','🔤','Puzzle','Riordina le lettere e trova la parola.','scramble'],['Calcolo sprint','➕','Puzzle','Risolvi più operazioni che puoi.','math'],['Quattro in fila','🔴','Puzzle','Allinea quattro gettoni prima del computer.','connect'],['2048 mini','🔢','Puzzle','Unisci i numeri fino a raggiungere 2048.','merge'],['Serpente','🐍','Arcade','Raccogli le mele senza uscire dal campo.','snake'],['Pong mini','🏓','Arcade','Muovi la racchetta e respingi la palla.','pong'],['Rompi mattoni','🧱','Arcade','Fai rimbalzare la pallina sui mattoni.','bricks'],['Labirinto','🌀','Puzzle','Trova la strada verso l’uscita.','maze'],
 ['Tiro a canestro','🏀','Sport','Mira e fai canestro.','basket'],['Memoria lampo','👀','Puzzle','Osserva gli oggetti e ricordali.','flash'],['Sequenza numerica','🔢','Puzzle','Scopri il numero che completa la sequenza.','sequence'],['Parola segreta','📝','Puzzle','Indovina la parola lettera per lettera.','word'],['Riflessi colorati','🚦','Arcade','Aspetta il verde e premi al momento giusto.','lights'],['Pioggia di stelle','🌟','Arcade','Tocca le stelle prima che spariscano.','stars'],['Quiz lampo','💡','Puzzle','Rispondi a cinque domande curiose.','quiz'],['Puzzle scorrevole','🧩','Puzzle','Riordina i numeri da 1 a 8.','slide'],['Conta le forme','🔺','Puzzle','Conta le forme mostrate.','shapes'],['Acchiappa emoji','😺','Arcade','Tocca solo l’emoji richiesta.','emoji']
 ];
+const RECORDS_KEY='gamezone-personal-records-v1';
+let personalRecords={};
+try{personalRecords=JSON.parse(localStorage.getItem(RECORDS_KEY)||'{}')||{}}catch(e){personalRecords={}}
+let activeGame=null,scoreObserver=null,scoreScanTimer=null;
+function saveRecords(){try{localStorage.setItem(RECORDS_KEY,JSON.stringify(personalRecords))}catch(e){}}
+function renderRecords(){
+ const box=document.querySelector('#recordsGrid');if(!box)return;box.innerHTML='';
+ games.forEach(g=>{const value=personalRecords[g[4]];const card=document.createElement('div');card.className='record-card';
+ const icon=document.createElement('span');icon.className='record-icon';icon.textContent=g[1];
+ const name=document.createElement('span');name.className='record-name';name.textContent=g[0];
+ const score=document.createElement('span');score.className='record-value';score.textContent=value?value.label:'—';
+ card.append(icon,name,score);box.append(card)});
+}
+function scanGameScore(){
+ if(!activeGame)return;
+ const text=stage.innerText||'';
+ let candidates=[];
+ // Punteggi numerici mostrati esplicitamente dai giochi.
+ const patterns=[
+  /(?:Punti|Gol|Canestri|Risposte corrette)\s*:\s*(\d+)(?:\s*\/\s*\d+)?/gi,
+  /Livello raggiunto\s*:\s*(\d+)/gi,
+  /Punteggio\s*:\s*(\d+)/gi,
+  /Coppie\s*:\s*(\d+)\s*\/\s*\d+/gi
+ ];
+ for(const pattern of patterns){let m;while((m=pattern.exec(text))!==null)candidates.push(Number(m[1]))}
+ if(!candidates.length)return;
+ const score=Math.max(...candidates);if(!Number.isFinite(score))return;
+ const key=activeGame[4],old=personalRecords[key];
+ if(!old||score>old.score){personalRecords[key]={score,label:String(score)};saveRecords();renderRecords()}
+}
+function watchGameScore(){
+ if(scoreObserver)scoreObserver.disconnect();
+ if(scoreScanTimer)clearInterval(scoreScanTimer);
+ scoreObserver=new MutationObserver(scanGameScore);
+ scoreObserver.observe(stage,{subtree:true,childList:true,characterData:true});
+ scoreScanTimer=setInterval(scanGameScore,700);
+ scanGameScore();
+}
+function stopScoreWatch(){if(scoreObserver)scoreObserver.disconnect();if(scoreScanTimer)clearInterval(scoreScanTimer);scoreObserver=null;scoreScanTimer=null;activeGame=null}
 let category='Tutti';const grid=document.querySelector('#grid');const modal=document.querySelector('#modal'),stage=document.querySelector('#stage'),actions=document.querySelector('#actions');let cleanup=()=>{};
 function render(){grid.innerHTML='';let count=0;games.forEach(g=>{if(category!=='Tutti'&&g[2]!==category)return;if(!(g[0]+' '+g[3]).toLowerCase().includes(document.querySelector('#search').value.toLowerCase()))return;count++;let el=document.createElement('article');el.className='card';el.innerHTML=`<div class="cover">${g[1]}</div><div class="card-body"><h3>${g[0]}</h3><p>${g[3]}</p><span class="tag">${g[2]}</span></div>`;el.onclick=()=>openGame(g);grid.append(el)});if(!count)grid.innerHTML='<div class="empty">Nessun gioco trovato. Prova un’altra ricerca! 🔎</div>'}
-document.querySelector('#search').oninput=render;document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()});render();
-document.querySelector('#close').onclick=()=>{cleanup();modal.classList.remove('open')};
-function openGame(g){cleanup();cleanup=()=>{};document.querySelector('#gameTitle').textContent=g[0];document.querySelector('#gameDesc').textContent=g[3];stage.innerHTML='';actions.innerHTML='';modal.classList.add('open');const fn=window[g[4]];if(typeof fn==='function')fn();else stage.textContent='Gioco non disponibile.'}
+renderRecords();document.querySelector('#search').oninput=render;document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()});render();
+document.querySelector('#close').onclick=()=>{cleanup();stopScoreWatch();modal.classList.remove('open')};
+function openGame(g){cleanup();stopScoreWatch();cleanup=()=>{};activeGame=g;document.querySelector('#gameTitle').textContent=g[0];document.querySelector('#gameDesc').textContent=g[3];stage.innerHTML='';actions.innerHTML='';modal.classList.add('open');const fn=window[g[4]];if(typeof fn==='function')fn();else stage.textContent='Gioco non disponibile.';watchGameScore()}
 function btn(t,fn,parent=actions){let b=document.createElement('button');b.textContent=t;b.onclick=fn;parent.append(b);return b}
 function msg(t){let p=document.createElement('p');p.className='game-msg';p.textContent=t;stage.append(p);return p}
 function tris(){let a=Array(9).fill(''),done=false;let info=msg('Tocca una casella per iniziare');let board=document.createElement('div');board.className='tiles';board.style.gridTemplateColumns='repeat(3,1fr)';stage.append(board);function win(p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(q=>q.every(i=>a[i]===p))}function draw(){board.innerHTML='';a.forEach((v,i)=>{let c=btn(v||'·',()=>{if(done||v)return;a[i]='X';if(win('X')){info.textContent='Hai vinto! 🎉';done=true}else if(a.every(Boolean)){info.textContent='Pareggio!';done=true}else{let opts=a.map((x,j)=>x?null:j).filter(x=>x!==null);a[opts[Math.floor(Math.random()*opts.length)]]='O';if(win('O')){info.textContent='Ha vinto il computer!';done=true}else if(a.every(Boolean)){info.textContent='Pareggio!';done=true}}draw()},board);c.className='tile'})}btn('Ricomincia',()=>{a.fill('');done=false;info.textContent='Tocca una casella per iniziare';draw()});draw()}
