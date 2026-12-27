@@ -50,6 +50,11 @@ let personalRecords={};
 try{personalRecords=JSON.parse(localStorage.getItem(RECORDS_KEY)||'{}')||{}}catch(e){personalRecords={}}
 let activeGame=null,scoreObserver=null,scoreScanTimer=null;
 function saveRecords(){try{localStorage.setItem(RECORDS_KEY,JSON.stringify(personalRecords))}catch(e){}}
+function updatePersonalRecord(key,score,label=String(score)){
+ if(!Number.isFinite(score)||score<0)return;
+ const old=personalRecords[key];
+ if(!old||score>old.score){personalRecords[key]={score,label};saveRecords();renderRecords()}
+}
 function renderRecords(){
  const box=document.querySelector('#recordsGrid');if(!box)return;box.innerHTML='';
  games.forEach(g=>{const value=personalRecords[g[4]];const card=document.createElement('div');card.className='record-card';
@@ -72,8 +77,7 @@ function scanGameScore(){
  for(const pattern of patterns){let m;while((m=pattern.exec(text))!==null)candidates.push(Number(m[1]))}
  if(!candidates.length)return;
  const score=Math.max(...candidates);if(!Number.isFinite(score))return;
- const key=activeGame[4],old=personalRecords[key];
- if(!old||score>old.score){personalRecords[key]={score,label:String(score)};saveRecords();renderRecords()}
+ updatePersonalRecord(activeGame[4],score,String(score));
 }
 function watchGameScore(){
  if(scoreObserver)scoreObserver.disconnect();
@@ -93,7 +97,7 @@ function btn(t,fn,parent=actions){let b=document.createElement('button');b.textC
 function msg(t){let p=document.createElement('p');p.className='game-msg';p.textContent=t;stage.append(p);return p}
 function tris(){let a=Array(9).fill(''),done=false;let info=msg('Tocca una casella per iniziare');let board=document.createElement('div');board.className='tiles';board.style.gridTemplateColumns='repeat(3,1fr)';stage.append(board);function win(p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(q=>q.every(i=>a[i]===p))}function draw(){board.innerHTML='';a.forEach((v,i)=>{let c=btn(v||'·',()=>{if(done||v)return;a[i]='X';if(win('X')){info.textContent='Hai vinto! 🎉';done=true}else if(a.every(Boolean)){info.textContent='Pareggio!';done=true}else{let opts=a.map((x,j)=>x?null:j).filter(x=>x!==null);a[opts[Math.floor(Math.random()*opts.length)]]='O';if(win('O')){info.textContent='Ha vinto il computer!';done=true}else if(a.every(Boolean)){info.textContent='Pareggio!';done=true}}draw()},board);c.className='tile'})}btn('Ricomincia',()=>{a.fill('');done=false;info.textContent='Tocca una casella per iniziare';draw()});draw()}
 function memory(){let vals=['🍉','🚀','🐱','🌈','🍕','⚽','🎧','🐼'],deck=[...vals,...vals].sort(()=>Math.random()-.5),open=[],matched=0,moves=0;let info=msg('Coppie: 0/8 · Mosse: 0'),board=document.createElement('div');board.className='tiles';stage.append(board);function draw(){info.textContent=`Coppie: ${matched}/8 · Mosse: ${moves}`;board.innerHTML='';deck.forEach((v,i)=>{let c=btn(open.includes(i)?v:v===null?'✓':'?',()=>{if(open.length===2||open.includes(i)||deck[i]===null)return;open.push(i);draw();if(open.length===2){moves++;if(deck[open[0]]===deck[open[1]]){deck[open[0]]=deck[open[1]]=null;matched++;open=[];draw()}else setTimeout(()=>{open=[];draw()},650)}},board);c.className='tile'})}btn('Nuova partita',()=>openGame(games[1]));draw()}
-function click(){let n=0;stage.innerHTML='<div><div class="big">⭐</div><p>Premi il pulsante più volte che puoi!</p><div class="score" id="s">Punti: 0</div></div>';btn('PREMI! ⭐',()=>{n++;document.querySelector('#s').textContent='Punti: '+n})}
+function click(){let n=0;stage.innerHTML='<div><div class="big">⭐</div><p>Premi il pulsante più volte che puoi!</p><div class="score" id="s">Punti: 0</div></div>';btn('PREMI! ⭐',()=>{n++;document.querySelector('#s').textContent='Punti: '+n;updatePersonalRecord('click',n,String(n))})}
 function penalty(){let n=0;stage.innerHTML='<div class="big">🥅</div><p>Scegli dove tirare!</p><div class="score" id="s">Gol: 0</div><div class="pad" id="p"></div>';['Sinistra','Centro','Destra'].forEach(x=>btn(x,()=>{let goal=Math.random()>.35;n+=goal?1:0;document.querySelector('#s').textContent=(goal?'GOOOL! ⚽':'Parata! 🧤')+' Gol: '+n},document.querySelector('#p')))}
 function reaction(){stage.innerHTML='<div><p id="msg">Premi Pronto, poi aspetta che diventi verde.</p><div class="big" id="light">🔴</div></div>';let t,start=0,armed=false;btn('Pronto',()=>{armed=true;start=0;document.querySelector('#msg').textContent='Aspetta...';document.querySelector('#light').textContent='🔴';t=setTimeout(()=>{document.querySelector('#light').textContent='🟢';start=Date.now()},1000+Math.random()*2500)});stage.onclick=()=>{if(start){document.querySelector('#msg').textContent='Tempo: '+(Date.now()-start)+' ms';clearTimeout(t);start=0;armed=false}else if(armed){document.querySelector('#msg').textContent='Troppo presto! Riprova.';clearTimeout(t);armed=false}};cleanup=()=>clearTimeout(t)}
 function guess(){let secret=1+Math.floor(Math.random()*20),tries=0;stage.innerHTML='<div><p>Numero da 1 a 20</p><input id="guess" type="number" min="1" max="20"><p id="hint">Hai 6 tentativi.</p></div>';btn('Prova',()=>{let v=Number(document.querySelector('#guess').value);if(!v)return;tries++;let h=document.querySelector('#hint');if(v===secret)h.textContent='Esatto! 🎉';else if(tries>=6)h.textContent='Tentativi finiti! Era '+secret;else h.textContent=(v<secret?'Più alto':'Più basso')+' · Tentativi rimasti: '+(6-tries)})}
